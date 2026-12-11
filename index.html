@@ -1,62 +1,149 @@
 <!DOCTYPE html>
-<html class="dark">
+<html lang="pt-BR" data-theme="light">
 <head>
-    <meta charset='utf-8'>
-    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
-    <title>Link Center</title>
-    <link rel="shortcut icon" href="images/webicon.png" type="image/x-icon" />
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <link rel='stylesheet' type='text/css' media='screen' href='style.css'>
-    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome 5.15.1 CSS -->
-    <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css'>
-    <script src='script.js'></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gustavo Laureano · Links</title>
+    <meta name="description" content="Links, redes e o que estou ouvindo agora.">
+    <link rel="icon" href="images/webicon.png" type="image/png">
+    <script>
+        // aplica o tema salvo antes de pintar, pra não piscar
+        (function () {
+            var t = localStorage.getItem('tema');
+            if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="main">
-        <h1>Gustavo Laureano</h1>
-        <svg id="wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="var(--main-bg)" fill-opacity="1" d="M0,160L48,144C96,128,192,96,288,74.7C384,53,480,43,576,58.7C672,75,768,117,864,122.7C960,128,1056,96,1152,112C1248,128,1344,192,1392,224L1440,256L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>
-        <img id="pp" src="images/pp.png">
-    <div id="list"> 
-<a href="http://www.goodreads.com/gustavolaureano" target="_blank" class="linkbox">GoodReads</a>
-<a href="https://trakt.tv/users/gustavoldea" target="_blank" class="linkbox">TrackT</a>
-<a href="https://myanimelist.net/profile/guxta13" target="_blank" class="linkbox">myAnimeList</a>
-<a href="https://howlongtobeat.com/user/guxta13" target="_blank" class="linkbox">HowLongToBeat</a>
-        
-    </div>  
-    
-    
-    
-    
-    <div id="social">
-  <div class="wrapper">
+    <canvas id="pixels" aria-hidden="true"></canvas>
 
-  <a href="https://twitter.com/gustavo1aureano" target="_blank" class="icon twitter">
-      <span><i class="fab fa-twitter"></i></span>
-  </a>
-  <a href="https://instagram.com/_gustavolaureano" target="_blank"  class="icon instagram">
-      <span><i class="fab fa-instagram"></i></span>
-  </a>
-  <a href="https://open.spotify.com/user/14ykgnxksut8dnh2l0b0kisu7?si=477c1c178c1b4c2b" target="_blank" class="icon spotify">
-    <span><i onmouseover='info()'; class="fab fa-spotify"></i></span>
-    </a>
-  <a href="https://github.com/gustavo-laureano" target="_blank" class="icon github">
-       <span><i onmouseover='info()'; class="fab fa-github"></i></span>
-  </a>
-  <a href="https://youtube.com/@GustavoLaureanoDeAlmeida" target="_blank" class="icon youtube">
-    <i  class="fab fa-youtube"></i></span>
-  </a>
-</div>
+    <button id="tema" class="btn" type="button" aria-label="Trocar tema">
+        <span class="tema-glifo" aria-hidden="true"></span>
+        <span class="tema-txt">Escuro</span>
+    </button>
 
-    </div>
-    <div id="info">Veja mais projetos no github.</div>  
-<footer>github.com/gustavo-laureano</footer>
+    <main id="main">
+        <aside class="lado">
+            <header class="hero o-hero">
+                <div class="topo">
+                    <svg class="logo" viewBox="0 0 200 100" role="img" aria-label="Símbolo GL">
+                        <g class="bloco-g">
+                            <rect x="0" y="0" width="100" height="100" class="fill-azul"/>
+                            <path class="anel" d="M76 50 A26 26 0 1 1 50 24" fill="none" stroke-width="15"/>
+                            <rect class="barra-g" x="50" y="43" width="33.5" height="15"/>
+                        </g>
+                        <g class="bloco-l">
+                            <rect x="100" y="0" width="100" height="100" class="fill-tinta"/>
+                            <rect class="haste-l" x="124" y="22" width="15" height="56"/>
+                            <rect class="base-l" x="124" y="63" width="52" height="15"/>
+                        </g>
+                    </svg>
+                    <button id="dog" class="foto" type="button" aria-label="Trocar o cachorro" title="clica pra outro cachorro">
+                        <i class="fa-solid fa-dog" aria-hidden="true"></i>
+                    </button>
+                </div>
 
-<div id="btn" onclick="theme()"><svg id="svg-btn" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" ><path d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm40-83q119-15 199.5-104.5T800-480q0-123-80.5-212.5T520-797v634Z"/></svg></div>
-</div>
+                <h1 class="nome" aria-label="gustavo laureano">
+                    <span class="linha-nome" data-kinetic="gustavo"></span>
+                    <span class="linha-nome azul" data-kinetic="laureano" data-italic="2,5" data-pixel></span>
+                </h1>
+                <p class="frase">keep <b>push</b><i>ing!</i></p>
+            </header>
 
+            <section class="bloco o-redes" aria-labelledby="t-redes">
+                <p class="rotulo" id="t-redes">Redes</p>
+                <div class="redes">
+                    <a href="https://github.com/gustavo-laureano" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://instagram.com/_gustavolaureano" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://twitter.com/gustavo1aureano" target="_blank" rel="noopener" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://www.behance.net/gustavolaureano" target="_blank" rel="noopener" aria-label="Behance"><i class="fa-brands fa-behance"></i></a>
+                    <a href="https://youtube.com/@GustavoLaureanoDeAlmeida" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://open.spotify.com/user/14ykgnxksut8dnh2l0b0kisu7" target="_blank" rel="noopener" aria-label="Spotify"><i class="fa-brands fa-spotify"></i></a>
+                </div>
+            </section>
 
+            <footer class="rodape rotulo o-rodape">
+                <span>© <span id="ano">2026</span> · Gustavo Laureano</span>
+                <span id="relogio" class="timecode">00:00:00:00</span>
+            </footer>
+        </aside>
+
+        <div class="conteudo">
+            <section class="bloco o-agora" aria-labelledby="t-agora">
+                <p class="rotulo" id="t-agora">Ouvindo agora</p>
+                <a id="spotify" class="spotify" href="https://open.spotify.com/user/14ykgnxksut8dnh2l0b0kisu7" target="_blank" rel="noopener" data-estado="carregando">
+                    <div class="capa">
+                        <img id="sp-capa" alt="" hidden>
+                        <i class="fa-brands fa-spotify" aria-hidden="true"></i>
+                    </div>
+                    <div class="sp-info">
+                        <span class="sp-status timecode">
+                            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                            <span id="sp-status">CONECTANDO…</span>
+                        </span>
+                        <strong id="sp-musica" class="sp-musica">Spotify</strong>
+                        <span id="sp-artista" class="sp-artista">gustavo laureano</span>
+                        <div class="sp-barra" aria-hidden="true">
+                            <span class="timecode" id="sp-t0">00:00</span>
+                            <div class="trilho"><div id="sp-progresso"></div></div>
+                            <span class="timecode" id="sp-t1">00:00</span>
+                        </div>
+                    </div>
+                </a>
+            </section>
+
+            <section class="bloco o-proj" aria-labelledby="t-proj">
+                <div class="cab">
+                    <p class="rotulo" id="t-proj">Projetos</p>
+                    <a class="rotulo ver-mais" href="https://www.behance.net/gustavolaureano" target="_blank" rel="noopener">Ver no Behance →</a>
+                </div>
+                <div id="projetos" class="grade" aria-busy="true">
+                    <div class="proj esqueleto"></div>
+                    <div class="proj esqueleto"></div>
+                </div>
+            </section>
+
+            <section class="bloco o-links" aria-labelledby="t-links">
+                <p class="rotulo" id="t-links">Onde eu registro tudo</p>
+                <nav class="lista">
+                    <a class="item" href="https://www.behance.net/gustavolaureano" target="_blank" rel="noopener">
+                        <span class="ico" aria-hidden="true"><i class="fa-brands fa-behance"></i></span>
+                        <span class="item-txt"><strong>Behance</strong><span class="caption">portfólio de design</span></span>
+                        <span class="seta" aria-hidden="true">→</span>
+                    </a>
+                    <a class="item" href="https://www.goodreads.com/gustavolaureano" target="_blank" rel="noopener">
+                        <span class="ico" aria-hidden="true"><i class="fa-solid fa-book"></i></span>
+                        <span class="item-txt"><strong>GoodReads</strong><span class="caption">livros lidos e na fila</span></span>
+                        <span class="seta" aria-hidden="true">→</span>
+                    </a>
+                    <a class="item" href="https://letterboxd.com/gustavoldea/" target="_blank" rel="noopener">
+                        <span class="ico" aria-hidden="true"><i class="fa-solid fa-film"></i></span>
+                        <span class="item-txt"><strong>Letterboxd</strong><span class="caption">filmes assistidos</span></span>
+                        <span class="seta" aria-hidden="true">→</span>
+                    </a>
+                    <a class="item" href="https://myanimelist.net/profile/guxta13" target="_blank" rel="noopener">
+                        <span class="ico" aria-hidden="true"><i class="fa-solid fa-tv"></i></span>
+                        <span class="item-txt"><strong>MyAnimeList</strong><span class="caption">animes</span></span>
+                        <span class="seta" aria-hidden="true">→</span>
+                    </a>
+                    <a class="item" href="https://howlongtobeat.com/user/guxta13" target="_blank" rel="noopener">
+                        <span class="ico" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span>
+                        <span class="item-txt"><strong>HowLongToBeat</strong><span class="caption">jogos zerados</span></span>
+                        <span class="seta" aria-hidden="true">→</span>
+                    </a>
+                </nav>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="projects.js"></script>
+    <script src="script.js"></script>
 </body>
-
 </html>
